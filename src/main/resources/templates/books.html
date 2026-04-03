@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Danh sách sách</title>
+  <style>
+    table, th, td {
+      border: 1px solid black;
+      border-collapse: collapse;
+      padding: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<div th:replace="layout/fragments/header :: header"></div>
+
+<div style="display:flex; gap:20px;">
+  <div th:replace="layout/fragments/sidebar :: sidebar"></div>
+
+  <div style="flex:1;">
+    <h1>Danh sách sách</h1>
+
+    <a th:href="@{/books/add}">Thêm sách mới</a>
+
+    <br><br>
+
+    <table>
+      <thead>
+      <tr>
+        <th>ID</th>
+        <th>Tiêu đề</th>
+        <th>Tác giả</th>
+        <th>Hành động</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr th:each="book : ${books}">
+        <td th:text="${book.id}"></td>
+        <td th:text="${book.title}"></td>
+        <td th:text="${book.author}"></td>
+        <td>
+          <a th:href="@{/books/edit/{id}(id=${book.id})}">Sửa</a> |
+          <a th:href="@{/books/delete/{id}(id=${book.id})}">Xóa</a>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div th:replace="layout/fragments/footer :: footer"></div>
+
+</body>
+</html>

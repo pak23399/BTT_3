@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="sidebar">
+    <div style="width:200px; background:#f4f4f4; padding:10px;">
+        <ul>
+            <li><a th:href="@{/books}">Danh sách sách</a></li>
+            <li><a th:href="@{/books/add}">Thêm sách</a></li>
+        </ul>
+    </div>
+</div>
+</body>
+</html>
